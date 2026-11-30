@@ -1,29 +1,33 @@
 @import 'tailwindcss';
 
-/* Snitch palette — cream / off-white base with gold accents */
+/*
+ * Snitch palette: cream / off-white base, gold as the single accent, warm ink for text.
+ * Light theme only (brand choice). Corner radius is 0 everywhere (editorial, sharp).
+ * Fonts are self-hosted via @fontsource-variable (imported in main.tsx).
+ */
 @theme {
-  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
-  --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Jost Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* Base surfaces */
+  /* Surfaces */
   --color-cream: #faf6ee; /* page background */
-  --color-ivory: #fffdf8; /* cards, inputs */
-  --color-champagne: #f3e9d2; /* soft tinted panels */
-  --color-sand: #e6dcc6; /* borders, dividers */
+  --color-ivory: #fffdf8; /* raised / selected surfaces */
+  --color-champagne: #f3e9d2; /* soft tint */
+  --color-sand: #e6dcc6; /* hairlines */
 
-  /* Gold scale */
+  /* Gold (accent) */
   --color-gold-100: #f6edd8;
   --color-gold-200: #ead7a8;
   --color-gold-300: #dcbf7a;
-  --color-gold-400: #c9a24e; /* decorative gold */
+  --color-gold-400: #c9a24e;
   --color-gold-500: #b08a36;
-  --color-gold-600: #8c6a22; /* text-safe gold: buttons, links */
-  --color-gold-700: #735619; /* hover */
+  --color-gold-600: #8c6a22; /* text-safe on cream (5:1) */
+  --color-gold-700: #735619;
 
   /* Ink */
-  --color-ink: #2b2418; /* headings, body */
-  --color-ink-muted: #6f6352; /* secondary text */
-  --color-ink-faint: #a39682; /* placeholders, icons */
+  --color-ink: #211b12; /* headings, body, primary button */
+  --color-ink-muted: #625744; /* secondary text, input underline (≥ 4.5:1) */
+  --color-ink-faint: #776b58; /* placeholders, icons (4.8:1) */
 }
 
 :root {
@@ -39,4 +43,49 @@ body {
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold-200);
+  color: var(--color-ink);
+}
+
+/* Indeterminate progress line used on the submit button while loading */
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.animate-progress {
+  animation: progress-slide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-progress {
+    animation: none;
+    transform: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* Keep browser autofill from painting inputs yellow/blue */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-cream) inset;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  transition: background-color 9999s ease-out;
+}
+
+/* Smooth scrolling for in-page links (#collections, #sell) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

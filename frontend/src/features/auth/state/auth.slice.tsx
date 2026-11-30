@@ -16,12 +16,15 @@ interface AuthState {
     user: User | null;
     loading: boolean;
     error: string | null;
+    // true once we've asked the backend (GET /auth/me) whether someone is signed in
+    sessionChecked: boolean;
 }
 
 const initialState: AuthState = {
     user: null,
     loading: false,
     error: null,
+    sessionChecked: false,
 };
 
 const authSlice = createSlice({
@@ -37,9 +40,12 @@ const authSlice = createSlice({
         setError: (state, action: PayloadAction<string | null>) => {
             state.error = action.payload;
         },
+        setSessionChecked: (state, action: PayloadAction<boolean>) => {
+            state.sessionChecked = action.payload;
+        },
     },
 });
 
-export const { setUser, setLoading, setError } = authSlice.actions;
+export const { setUser, setLoading, setError, setSessionChecked } = authSlice.actions;
 
 export default authSlice.reducer;
