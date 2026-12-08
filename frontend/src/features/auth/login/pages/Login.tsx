@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../../hook/useAuth'
 import { useAuthEntrance } from '../../hook/useAuthAnimations'
 import { AuthBrandPanel } from '../../components/AuthBrandPanel'
 import { Field } from '../../components/Field'
 import { FormAlert } from '../../components/FormAlert'
+import { GoogleButton } from '../../components/GoogleButton'
 import { PasswordToggle } from '../../components/PasswordToggle'
 import { SubmitButton } from '../../components/SubmitButton'
 
@@ -31,6 +32,12 @@ function validate(form: LoginForm): FormErrors {
   return errors
 }
 
+// ?error=... codes set by the backend when Google sign-in fails
+const GOOGLE_ERRORS: Record<string, string> = {
+  email_exists: 'An account with this email already exists. Sign in with your password.',
+  google_failed: "Google sign-in didn't work. Please try again.",
+}
+
 const linkClass =
   'font-medium text-gold-600 underline-offset-4 transition-colors hover:text-gold-700 hover:underline'
 
@@ -41,6 +48,8 @@ function Login() {
 
   const { loading, error: serverError, handleLogin, clearError } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const googleError = GOOGLE_ERRORS[searchParams.get('error') ?? ''] ?? null
 
   const root = useRef<HTMLElement>(null)
   useAuthEntrance(root)
@@ -64,7 +73,7 @@ function Login() {
 
     // POST /api/auth/login; loading, error and user live in Redux via useAuth
     const ok = await handleLogin(form.email.trim(), form.password)
-    if (ok) navigate('/', { replace: true })
+    if (ok) navigate('/dashboard', { replace: true })
   }
 
   return (
@@ -124,9 +133,11 @@ function Login() {
                   />
                 </div>
 
-                <FormAlert message={serverError} />
+                <FormAlert message={serverError ?? googleError} />
 
                 <SubmitButton label="Sign in" loadingLabel="Signing in" loading={loading} />
+
+                <GoogleButton />
               </form>
           </>
         </div>

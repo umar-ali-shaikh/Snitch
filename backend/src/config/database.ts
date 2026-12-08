@@ -7,6 +7,9 @@ import { config } from "./config.js";
 // Use public DNS servers (Google, Cloudflare) for those lookups instead.
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
+/**
+ * @description Connects the app to MongoDB
+ */
 export const connectToDatabase = async () => {
   await mongoose.connect(config.MONGO_URI);
   console.log("Connected to MongoDB");

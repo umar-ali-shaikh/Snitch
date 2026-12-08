@@ -26,10 +26,10 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-[13px] md:flex">
-          <a href="#collections" className={navLink}>
+          <a href="/#collections" className={navLink}>
             Collections
           </a>
-          <a href="#sell" className={navLink}>
+          <a href="/#sell" className={navLink}>
             Sell on Snitch
           </a>
         </nav>

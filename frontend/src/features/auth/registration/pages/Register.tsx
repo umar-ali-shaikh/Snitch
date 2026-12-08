@@ -8,6 +8,7 @@ import { useAuthEntrance } from '../../hook/useAuthAnimations'
 import { AuthBrandPanel } from '../../components/AuthBrandPanel'
 import { Field } from '../../components/Field'
 import { FormAlert } from '../../components/FormAlert'
+import { GoogleButton } from '../../components/GoogleButton'
 import { PasswordToggle } from '../../components/PasswordToggle'
 import { SubmitButton } from '../../components/SubmitButton'
 import { RoleSelect } from '../components/RoleSelect'
@@ -121,7 +122,7 @@ function Register() {
       form.fullname.trim(),
       form.role,
     )
-    if (ok) navigate('/', { replace: true })
+    if (ok) navigate('/dashboard', { replace: true })
   }
 
   return (
@@ -256,6 +257,8 @@ function Register() {
                 <FormAlert message={serverError} />
 
                 <SubmitButton label="Create account" loadingLabel="Creating account" loading={loading} />
+
+                <GoogleButton />
               </form>
           </>
         </div>

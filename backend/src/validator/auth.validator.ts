@@ -1,6 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import { body, validationResult } from "express-validator";
 
+/**
+ * @description Runs after the rules below.
+ * @returns 400 with the list of errors if any rule failed
+ */
 const validateRequest = (req: Request, res: Response, next: NextFunction) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -9,6 +13,9 @@ const validateRequest = (req: Request, res: Response, next: NextFunction) => {
   next();
 };
 
+/**
+ * @description Rules for the data sent while registering
+ */
 export const validateRegisterUser = [
   body("fullname").trim().notEmpty().withMessage("Full name is required"),
   body("email")
@@ -30,6 +37,9 @@ export const validateRegisterUser = [
   validateRequest,
 ];
 
+/**
+ * @description Rules for the data sent while logging in
+ */
 export const validateLoginUser = [
   body("email")
     .trim()

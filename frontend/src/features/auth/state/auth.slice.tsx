@@ -7,7 +7,7 @@ export type UserRole = "buyer" | "seller";
 export interface User {
     id: string;
     email: string;
-    contact: string;
+    contact?: string; // not set for Google accounts
     fullname: string;
     role: UserRole;
 }
