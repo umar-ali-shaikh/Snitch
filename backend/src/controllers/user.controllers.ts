@@ -117,17 +117,22 @@ export const login = async (req: Request, res: Response) => {
  * @access Private (any signed-in user)
  */
 export const getMe = (req: Request, res: Response) => {
-  const user = req.user!;
+  try {
+    const user = req.user!;
 
-  return res.status(200).json({
-    user: {
-      id: user._id,
-      email: user.email,
-      contact: user.contact,
-      fullname: user.fullname,
-      role: user.role,
-    },
-  });
+    return res.status(200).json({
+      user: {
+        id: user._id,
+        email: user.email,
+        contact: user.contact,
+        fullname: user.fullname,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
 };
 
 /**
@@ -136,13 +141,18 @@ export const getMe = (req: Request, res: Response) => {
  * @access Public
  */
 export const logout = (_req: Request, res: Response) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-  });
+  try {
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
 
-  return res.status(200).json({ message: "Logged out successfully" });
+    return res.status(200).json({ message: "Logged out successfully" });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
 };
 
 // "lax" so the cookie comes back when Google redirects to the callback
@@ -158,18 +168,23 @@ const stateCookieOptions = {
  * @access Public
  */
 export const googleLogin = (req: Request, res: Response, next: NextFunction) => {
-  // Random value checked in the callback to block forged sign-in requests
-  const state = randomBytes(16).toString("hex");
-  res.cookie("oauth_state", state, {
-    ...stateCookieOptions,
-    maxAge: 10 * 60 * 1000,
-  });
+  try {
+    // Random value checked in the callback to block forged sign-in requests
+    const state = randomBytes(16).toString("hex");
+    res.cookie("oauth_state", state, {
+      ...stateCookieOptions,
+      maxAge: 10 * 60 * 1000,
+    });
 
-  passport.authenticate("google", {
-    scope: ["profile", "email"],
-    session: false,
-    state,
-  })(req, res, next);
+    passport.authenticate("google", {
+      scope: ["profile", "email"],
+      session: false,
+      state,
+    })(req, res, next);
+  } catch (error) {
+    console.log(error);
+    return res.redirect(`${config.CLIENT_URL}/login?error=google_failed`);
+  }
 };
 
 /**
@@ -200,15 +215,20 @@ export const googleCallback = (
       user: Express.User | false | undefined,
       info: { message?: string } | undefined,
     ) => {
-      if (error) console.log(error);
-      if (error || !user) {
-        return fail(
-          info?.message === "email_exists" ? "email_exists" : "google_failed",
-        );
-      }
+      try {
+        if (error) console.log(error);
+        if (error || !user) {
+          return fail(
+            info?.message === "email_exists" ? "email_exists" : "google_failed",
+          );
+        }
 
-      setAuthCookie(user, res);
-      return res.redirect(`${config.CLIENT_URL}/dashboard`);
+        setAuthCookie(user, res);
+        return res.redirect(`${config.CLIENT_URL}/dashboard`);
+      } catch (error) {
+        console.log(error);
+        return fail("google_failed");
+      }
     },
   )(req, res, next);
 };

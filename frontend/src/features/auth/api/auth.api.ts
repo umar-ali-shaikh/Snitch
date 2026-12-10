@@ -1,11 +1,6 @@
 import axios from "axios";
-import { config } from "../../config/config";
+import { api } from "../../../lib/axios";
 import type { User, UserRole } from "../state/auth.slice";
-
-const api = axios.create({
-  baseURL: config.API_BASE_URL,
-  withCredentials: true, // send/receive the httpOnly auth cookie
-});
 
 export interface RegisterPayload {
   fullname: string;

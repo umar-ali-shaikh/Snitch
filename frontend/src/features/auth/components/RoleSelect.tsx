@@ -1,5 +1,5 @@
 import { ShoppingBagOpen, Storefront } from '@phosphor-icons/react'
-import type { UserRole } from '../../state/auth.slice'
+import type { UserRole } from '../state/auth.slice'
 
 const OPTIONS = [
   {
@@ -33,9 +33,8 @@ export function RoleSelect({ value, onChange }: RoleSelectProps) {
           return (
             <label
               key={option}
-              className={`relative cursor-pointer p-4 transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-gold-600 sm:p-5 ${
-                i === 1 ? 'border-l border-ink/15' : ''
-              } ${selected ? 'bg-ivory' : 'hover:bg-ivory/60'}`}
+              className={`relative cursor-pointer p-4 transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-gold-600 sm:p-5 ${i === 1 ? 'border-l border-ink/15' : ''
+                } ${selected ? 'bg-ivory' : 'hover:bg-ivory/60'}`}
             >
               <input
                 type="radio"
@@ -48,9 +47,8 @@ export function RoleSelect({ value, onChange }: RoleSelectProps) {
               {/* Gold bar marks the selected option */}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-gold-600 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  selected ? 'scale-x-100' : 'scale-x-0'
-                }`}
+                className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-gold-600 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${selected ? 'scale-x-100' : 'scale-x-0'
+                  }`}
               />
               <Icon
                 aria-hidden="true"
@@ -59,9 +57,8 @@ export function RoleSelect({ value, onChange }: RoleSelectProps) {
                 className={selected ? 'text-gold-600' : 'text-ink-faint'}
               />
               <span
-                className={`mt-3 block font-display text-[1.6rem] font-medium leading-none ${
-                  selected ? 'text-ink' : 'text-ink-muted'
-                }`}
+                className={`mt-3 block font-display text-[1.6rem] font-medium leading-none ${selected ? 'text-ink' : 'text-ink-muted'
+                  }`}
               >
                 {title}
               </span>

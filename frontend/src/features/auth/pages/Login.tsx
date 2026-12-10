@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { useAuth } from '../../hook/useAuth'
-import { useAuthEntrance } from '../../hook/useAuthAnimations'
-import { AuthBrandPanel } from '../../components/AuthBrandPanel'
-import { Field } from '../../components/Field'
-import { FormAlert } from '../../components/FormAlert'
-import { GoogleButton } from '../../components/GoogleButton'
-import { PasswordToggle } from '../../components/PasswordToggle'
-import { SubmitButton } from '../../components/SubmitButton'
+import { useAuth } from '../hooks/useAuth'
+import { useAuthEntrance } from '../hooks/useAuthAnimations'
+import { AuthBrandPanel } from '../components/AuthBrandPanel'
+import { Field } from '../components/Field'
+import { FormAlert } from '../components/FormAlert'
+import { GoogleButton } from '../components/GoogleButton'
+import { PasswordToggle } from '../components/PasswordToggle'
+import { SubmitButton } from '../components/SubmitButton'
 
 interface LoginForm {
   email: string
@@ -73,7 +73,7 @@ function Login() {
 
     // POST /api/auth/login; loading, error and user live in Redux via useAuth
     const ok = await handleLogin(form.email.trim(), form.password)
-    if (ok) navigate('/dashboard', { replace: true })
+    if (ok) navigate('/', { replace: true })
   }
 
   return (

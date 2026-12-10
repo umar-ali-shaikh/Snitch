@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { UserCircle } from '@phosphor-icons/react'
-import { useAuth } from '../../auth/hook/useAuth'
+import { useAuth } from '../features/auth/hooks/useAuth'
 
 const navLink = 'text-ink-muted transition-colors hover:text-ink'
 
-export function SiteHeader() {
+export function Navbar() {
   const { user, sessionChecked, handleLogout } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
 
@@ -26,12 +26,14 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-[13px] md:flex">
-          <a href="/#collections" className={navLink}>
-            Collections
-          </a>
-          <a href="/#sell" className={navLink}>
-            Sell on Snitch
-          </a>
+          <Link to="/" className={navLink}>
+            Products
+          </Link>
+          {user?.role === 'seller' && (
+            <Link to="/seller/products/new" className={navLink}>
+              Add product
+            </Link>
+          )}
         </nav>
 
         <div className="flex items-center gap-5 text-[13px]">

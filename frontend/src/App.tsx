@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { RouterProvider } from 'react-router'
-import { routes } from './app.routes'
-import { useAuth } from '../features/auth/hook/useAuth'
+import { routes } from './app/app.routes'
+import { useAuth } from './features/auth/hooks/useAuth'
 
 function App() {
   const { restoreSession } = useAuth()

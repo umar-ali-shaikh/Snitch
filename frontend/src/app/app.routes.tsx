@@ -1,15 +1,15 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import Home from "../features/home/pages/Home";
-import Register from "../features/auth/registration/pages/Register";
-import Login from "../features/auth/login/pages/Login";
+import Register from "../features/auth/pages/Register";
+import Login from "../features/auth/pages/Login";
 import { GuestRoute } from "../features/auth/components/GuestRoute";
-import { ProtectedRoute } from "../features/auth/components/ProtectedRoute";
-import Dashboard from "../features/dashboard/pages/Dashboard";
+import { Protected } from "../components/Protected";
+import Products from "../features/product/pages/buyer/Products";
+import CreateProduct from "../features/product/pages/seller/CreateProduct";
 
 export const routes = createBrowserRouter([
     {
         path: "/",
-        element: <Home />
+        element: <Products />
     },
     {
         path: "/register",
@@ -20,8 +20,8 @@ export const routes = createBrowserRouter([
         element: <GuestRoute><Login /></GuestRoute>
     },
     {
-        path: "/dashboard",
-        element: <ProtectedRoute><Dashboard /></ProtectedRoute>
+        path: "/seller/products/new",
+        element: <Protected role="seller"><CreateProduct /></Protected>
     },
     {
         // Any page that doesn't exist yet goes to the homepage
